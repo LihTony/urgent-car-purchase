@@ -1,0 +1,180 @@
+/* Hero Background Mobile Optimization */
+
+/* 
+   Этот файл содержит различные варианты оптимизации фонового изображения
+   для мобильных устройств. Выберите подходящий вариант.
+*/
+
+/* ===== ВАРИАНТ 1: Центрирование изображения ===== */
+@media (max-width: 768px) {
+    .hero {
+        background-position: center center !important;
+        background-size: cover !important;
+    }
+}
+
+/* ===== ВАРИАНТ 2: Фокус на верхней части изображения ===== */
+/*
+@media (max-width: 768px) {
+    .hero {
+        background-position: center top !important;
+        background-size: cover !important;
+    }
+}
+*/
+
+/* ===== ВАРИАНТ 3: Увеличенный градиент для лучшей читаемости ===== */
+/*
+@media (max-width: 768px) {
+    .hero {
+        background: linear-gradient(rgba(26, 54, 93, 0.92), rgba(45, 90, 135, 0.92)), 
+                    url('../images/hero-bg.jpg') center center/cover no-repeat !important;
+        background-attachment: scroll !important;
+    }
+}
+*/
+
+/* ===== ВАРИАНТ 4: Разные изображения для мобильных ===== */
+/*
+@media (max-width: 768px) {
+    .hero {
+        background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 90, 135, 0.85)), 
+                    url('../images/hero-bg-mobile.jpg') center center/cover no-repeat !important;
+        background-attachment: scroll !important;
+    }
+}
+*/
+
+/* ===== ВАРИАНТ 5: Масштабирование для показа большей части авто ===== */
+/*
+@media (max-width: 768px) {
+    .hero {
+        background-position: 50% 40% !important;
+        background-size: 150% auto !important;
+    }
+}
+*/
+
+/* ===== ВАРИАНТ 6: Только градиент на очень маленьких экранах ===== */
+/*
+@media (max-width: 480px) {
+    .hero {
+        background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%) !important;
+    }
+}
+*/
+
+/* ===== ВАРИАНТ 7: Blur эффект для фона на мобильных ===== */
+/*
+@media (max-width: 768px) {
+    .hero::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('../images/hero-bg.jpg') center center/cover no-repeat;
+        filter: blur(3px);
+        z-index: -1;
+    }
+    
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 90, 135, 0.85));
+        z-index: 0;
+    }
+    
+    .hero .container {
+        position: relative;
+        z-index: 1;
+    }
+}
+*/
+
+/* ===== ВАРИАНТ 8: Адаптивное позиционирование по размерам ===== */
+/* Для маленьких телефонов */
+@media (max-width: 480px) {
+    .hero {
+        background-position: center 30% !important;
+        background-size: cover !important;
+        min-height: 600px;
+    }
+}
+
+/* Для средних телефонов */
+@media (min-width: 481px) and (max-width: 768px) {
+    .hero {
+        background-position: center 35% !important;
+        background-size: cover !important;
+    }
+}
+
+/* ===== ВАРИАНТ 9: Вертикальный градиент для лучшей читаемости текста ===== */
+/*
+@media (max-width: 768px) {
+    .hero {
+        background: 
+            linear-gradient(to bottom, 
+                rgba(26, 54, 93, 0.95) 0%, 
+                rgba(26, 54, 93, 0.85) 40%, 
+                rgba(45, 90, 135, 0.85) 60%, 
+                rgba(45, 90, 135, 0.95) 100%
+            ), 
+            url('../images/hero-bg.jpg') center center/cover no-repeat !important;
+        background-attachment: scroll !important;
+    }
+}
+*/
+
+/* ===== ВАРИАНТ 10: Parallax отключен на мобильных ===== */
+@media (max-width: 768px) {
+    .hero {
+        background-attachment: scroll !important;
+    }
+}
+
+/* ===== Дополнительные улучшения ===== */
+
+/* Убедиться что контент не перекрывается фоном */
+@media (max-width: 768px) {
+    .hero .container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero__text,
+    .hero__form {
+        position: relative;
+        z-index: 3;
+    }
+}
+
+/* Улучшить читаемость текста на мобильных */
+@media (max-width: 768px) {
+    .hero__title,
+    .hero__subtitle {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Оптимизация для landscape ориентации */
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero {
+        background-position: center 25% !important;
+        min-height: 500px;
+    }
+}
+
+/* Оптимизация для очень маленьких экранов */
+@media (max-width: 320px) {
+    .hero {
+        background-position: center 25% !important;
+        background-size: cover !important;
+    }
+}

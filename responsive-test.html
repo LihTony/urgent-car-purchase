@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест адаптивности - АвтоВыкуп.бел</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .device-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .breakpoint-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #ff6b35;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 9999;
+            font-size: 12px;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .test-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #ff6b35;
+        }
+        .test-card h3 {
+            margin-top: 0;
+            color: #1a365d;
+        }
+        .viewport-sizes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .size-card {
+            background: #fff;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        .size-card.active {
+            background: #ff6b35;
+            color: white;
+        }
+        .test-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .test-btn {
+            padding: 10px 15px;
+            background: #1a365d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .test-btn:hover {
+            background: #2d5a87;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        @media (max-width: 768px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+            .test-buttons {
+                flex-direction: column;
+            }
+            .test-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="breakpoint-indicator" id="breakpointIndicator">
+        Desktop
+    </div>
+
+    <div class="test-container">
+        <h1>🔧 Тест адаптивности сайта АвтоВыкуп.бел</h1>
+        
+        <div class="device-info" id="deviceInfo">
+            <h3>Информация об устройстве</h3>
+            <p><strong>Размер экрана:</strong> <span id="screenSize">-</span></p>
+            <p><strong>Viewport:</strong> <span id="viewportSize">-</span></p>
+            <p><strong>User Agent:</strong> <span id="userAgent">-</span></p>
+            <p><strong>Touch поддержка:</strong> <span id="touchSupport">-</span></p>
+            <p><strong>Ориентация:</strong> <span id="orientation">-</span></p>
+        </div>
+
+        <div class="test-buttons">
+            <a href="index.html" class="test-btn">🏠 Главная страница</a>
+            <a href="test.html" class="test-btn">🧪 Общий тест</a>
+            <button class="test-btn" onclick="testForms()">📝 Тест форм</button>
+            <button class="test-btn" onclick="testModal()">🔲 Тест модалки</button>
+            <button class="test-btn" onclick="testAnimations()">✨ Тест анимаций</button>
+        </div>
+
+        <div class="test-grid">
+            <div class="test-card">
+                <h3>📱 Мобильные устройства</h3>
+                <ul class="feature-list">
+                    <li>Touch-friendly кнопки (44px+)</li>
+                    <li>Читаемые шрифты (16px+)</li>
+                    <li>Оптимизированные формы</li>
+                    <li>Swipe жесты</li>
+                    <li>Viewport фиксы</li>
+                </ul>
+                <div class="viewport-sizes">
+                    <div class="size-card" data-width="320">320px<br>iPhone SE</div>
+                    <div class="size-card" data-width="375">375px<br>iPhone</div>
+                    <div class="size-card" data-width="414">414px<br>iPhone Plus</div>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>📟 Планшеты</h3>
+                <ul class="feature-list">
+                    <li>Адаптивные сетки</li>
+                    <li>Оптимальные пропорции</li>
+                    <li>Landscape/Portrait</li>
+                    <li>Touch оптимизация</li>
+                </ul>
+                <div class="viewport-sizes">
+                    <div class="size-card" data-width="768">768px<br>iPad</div>
+                    <div class="size-card" data-width="1024">1024px<br>iPad Pro</div>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>🖥️ Десктоп</h3>
+                <ul class="feature-list">
+                    <li>Полная функциональность</li>
+                    <li>Hover эффекты</li>
+                    <li>Клавиатурная навигация</li>
+                    <li>Большие экраны</li>
+                </ul>
+                <div class="viewport-sizes">
+                    <div class="size-card" data-width="1200">1200px<br>Desktop</div>
+                    <div class="size-card" data-width="1400">1400px<br>Large</div>
+                    <div class="size-card" data-width="1920">1920px<br>Full HD</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-card">
+            <h3>🎯 Чек-лист тестирования</h3>
+            <div id="testResults">
+                <div class="warning">
+                    <strong>Инструкция:</strong> Измените размер окна браузера или используйте DevTools для тестирования разных разрешений.
+                </div>
+                
+                <h4>Что проверить:</h4>
+                <ul class="feature-list">
+                    <li>Все элементы помещаются на экране</li>
+                    <li>Текст читаемый без зума</li>
+                    <li>Кнопки легко нажимаются</li>
+                    <li>Формы удобно заполнять</li>
+                    <li>Навигация работает корректно</li>
+                    <li>Изображения масштабируются</li>
+                    <li>Анимации не тормозят</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-card">
+            <h3>🔧 Инструменты разработчика</h3>
+            <p>Для тестирования используйте:</p>
+            <ul class="feature-list">
+                <li><strong>Chrome DevTools:</strong> F12 → Device Toolbar</li>
+                <li><strong>Firefox:</strong> F12 → Responsive Design Mode</li>
+                <li><strong>Safari:</strong> Develop → Responsive Design Mode</li>
+                <li><strong>Реальные устройства:</strong> Лучший способ тестирования</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Update device information
+        function updateDeviceInfo() {
+            document.getElementById('screenSize').textContent = 
+                `${screen.width} x ${screen.height}`;
+            
+            document.getElementById('viewportSize').textContent = 
+                `${window.innerWidth} x ${window.innerHeight}`;
+            
+            document.getElementById('userAgent').textContent = 
+                navigator.userAgent.substring(0, 100) + '...';
+            
+            document.getElementById('touchSupport').textContent = 
+                'ontouchstart' in window ? 'Да' : 'Нет';
+            
+            document.getElementById('orientation').textContent = 
+                window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait';
+        }
+
+        // Update breakpoint indicator
+        function updateBreakpoint() {
+            const width = window.innerWidth;
+            const indicator = document.getElementById('breakpointIndicator');
+            
+            if (width <= 480) {
+                indicator.textContent = 'Mobile Small';
+                indicator.style.backgroundColor = '#e53e3e';
+            } else if (width <= 768) {
+                indicator.textContent = 'Mobile Large';
+                indicator.style.backgroundColor = '#dd6b20';
+            } else if (width <= 1024) {
+                indicator.textContent = 'Tablet';
+                indicator.style.backgroundColor = '#d69e2e';
+            } else if (width <= 1200) {
+                indicator.textContent = 'Desktop Small';
+                indicator.style.backgroundColor = '#38a169';
+            } else {
+                indicator.textContent = 'Desktop Large';
+                indicator.style.backgroundColor = '#3182ce';
+            }
+            
+            // Highlight active size card
+            document.querySelectorAll('.size-card').forEach(card => {
+                card.classList.remove('active');
+                const cardWidth = parseInt(card.dataset.width);
+                if (Math.abs(width - cardWidth) < 50) {
+                    card.classList.add('active');
+                }
+            });
+        }
+
+        // Test functions
+        function testForms() {
+            window.open('index.html#hero', '_blank');
+            alert('Откроется главная страница. Протестируйте формы на разных размерах экрана.');
+        }
+
+        function testModal() {
+            window.open('index.html', '_blank');
+            alert('Откроется главная страница. Нажмите "Оценить авто" в шапке для тестирования модального окна.');
+        }
+
+        function testAnimations() {
+            window.open('index.html', '_blank');
+            alert('Откроется главная страница. Прокрутите страницу для тестирования анимаций.');
+        }
+
+        // Size card click handlers
+        document.querySelectorAll('.size-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const width = this.dataset.width;
+                alert(`Установите ширину viewport в DevTools: ${width}px`);
+            });
+        });
+
+        // Initialize and update on resize
+        updateDeviceInfo();
+        updateBreakpoint();
+
+        window.addEventListener('resize', function() {
+            updateDeviceInfo();
+            updateBreakpoint();
+        });
+
+        window.addEventListener('orientationchange', function() {
+            setTimeout(() => {
+                updateDeviceInfo();
+                updateBreakpoint();
+            }, 100);
+        });
+
+        // Performance test
+        function runPerformanceTest() {
+            const start = performance.now();
+            
+            // Simulate heavy operations
+            for (let i = 0; i < 100000; i++) {
+                document.createElement('div');
+            }
+            
+            const end = performance.now();
+            const duration = end - start;
+            
+            const resultDiv = document.createElement('div');
+            resultDiv.className = duration < 100 ? 'success' : 'warning';
+            resultDiv.innerHTML = `
+                <strong>Тест производительности:</strong> ${duration.toFixed(2)}ms
+                ${duration < 100 ? '✅ Отлично' : '⚠️ Может тормозить на слабых устройствах'}
+            `;
+            
+            document.getElementById('testResults').appendChild(resultDiv);
+        }
+
+        // Run performance test after page load
+        window.addEventListener('load', runPerformanceTest);
+
+        console.log('🔧 Responsive Test Page loaded');
+        console.log('📱 Current viewport:', window.innerWidth + 'x' + window.innerHeight);
+        console.log('🖥️ Screen resolution:', screen.width + 'x' + screen.height);
+    </script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+/* Responsive Design - Адаптивность для всех устройств */
+
+/* ===== BREAKPOINTS ===== */
+/* 
+- Mobile: 320px - 480px
+- Mobile Large: 481px - 768px  
+- Tablet: 769px - 1024px
+- Desktop Small: 1025px - 1200px
+- Desktop Large: 1201px+
+*/
+
+/* ===== MOBILE FIRST APPROACH ===== */
+
+/* Extra Small Devices (Phones, 320px and up) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    /* Header */
+    .header {
+        padding: 10px 0;
+    }
+    
+    .header__content {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .header__logo h1 {
+        font-size: 1.4rem;
+    }
+    
+    .header__phone {
+        font-size: 1rem;
+    }
+    
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+    
+    /* Hero Section */
+    .hero {
+        padding: 80px 0 40px;
+        text-align: center;
+        /* Adjust background position for mobile */
+        background-position: center center !important;
+        background-attachment: scroll !important;
+        background-size: cover !important;
+    }
+    
+    /* Alternative: focus on center of the car */
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(45, 90, 135, 0.9));
+        z-index: 0;
+    }
+    
+    .hero .container {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .hero__content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .hero__title {
+        font-size: 1.6rem;
+        line-height: 1.3;
+        margin-bottom: 0.8rem;
+    }
+    
+    .hero__subtitle {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .hero__benefits {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .benefit {
+        justify-content: center;
+    }
+    
+    .benefit__icon {
+        font-size: 1.2rem;
+    }
+    
+    /* Forms */
+    .evaluation-form,
+    .callback-form {
+        padding: 1rem;
+        margin: 0 -10px;
+    }
+    
+    .evaluation-form h3,
+    .callback-form h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .evaluation-form input,
+    .evaluation-form select,
+    .evaluation-form textarea,
+    .callback-form input,
+    .callback-form textarea {
+        padding: 10px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    /* Section Titles */
+    .section__title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    /* Benefits Grid */
+    .benefits {
+        padding: 40px 0;
+    }
+    
+    .benefits__grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .benefit-card {
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .benefit-card__icon {
+        font-size: 2.5rem;
+    }
+    
+    .benefit-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.8rem;
+    }
+    
+    .benefit-card p {
+        font-size: 0.9rem;
+    }
+    
+    /* Process Steps */
+    .process {
+        padding: 40px 0;
+    }
+    
+    .process__steps {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .step__number {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .step h3 {
+        font-size: 1.1rem;
+    }
+    
+    .step p {
+        font-size: 0.9rem;
+    }
+    
+    /* Car Types */
+    .car-types {
+        padding: 40px 0;
+    }
+    
+    .car-types__grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .car-type {
+        padding: 1rem;
+    }
+    
+    .car-type h3 {
+        font-size: 1rem;
+    }
+    
+    .car-type p {
+        font-size: 0.9rem;
+    }
+    
+    /* Coverage */
+    .coverage {
+        padding: 40px 0;
+    }
+    
+    .coverage__content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .coverage__text h3 {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+    
+    .cities {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .city {
+        font-size: 0.9rem;
+    }
+    
+    .map-placeholder {
+        height: 200px;
+        margin: 0 -10px;
+    }
+    
+    /* Testimonials */
+    .testimonials {
+        padding: 40px 0;
+    }
+    
+    .testimonials__grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .testimonial {
+        padding: 1.5rem;
+    }
+    
+    .testimonial__content p {
+        font-size: 0.9rem;
+    }
+    
+    .testimonial__author {
+        font-size: 0.85rem;
+    }
+    
+    /* Contact */
+    .contact {
+        padding: 40px 0;
+    }
+    
+    .contact__content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .contact__info h2 {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+    
+    .contact__item {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    .contact__item a {
+        font-size: 1.1rem;
+    }
+    
+    /* Footer */
+    .footer {
+        padding: 30px 0;
+    }
+    
+    .footer__content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    
+    .footer__logo h3 {
+        font-size: 1.2rem;
+    }
+    
+    .footer__contacts a {
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    /* Modal */
+    .modal__content {
+        width: 95%;
+        margin: 10% auto;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+    
+    .modal__close {
+        font-size: 24px;
+        right: 15px;
+        top: 10px;
+    }
+}
+
+/* Small Devices (Landscape Phones, 481px and up) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    /* Hero adjustments for landscape phones */
+    .hero__title {
+        font-size: 2rem;
+    }
+    
+    .hero__benefits {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    
+    /* Benefits - 2 columns on larger phones */
+    .benefits__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Process - 2 columns */
+    .process__steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    /* Car types - 2 columns */
+    .car-types__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Testimonials - keep single column for readability */
+    .testimonials__grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    /* Forms */
+    .evaluation-form,
+    .callback-form {
+        padding: 1.5rem;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+/* Medium Devices (Tablets, 769px and up) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    /* Header */
+    .header__content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .header__contact {
+        flex-direction: row;
+        gap: 1rem;
+    }
+    
+    /* Hero */
+    .hero__content {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 3rem;
+        align-items: center;
+    }
+    
+    .hero__title {
+        font-size: 2.5rem;
+        text-align: left;
+    }
+    
+    .hero__subtitle {
+        text-align: left;
+    }
+    
+    .hero__benefits {
+        justify-content: flex-start;
+    }
+    
+    /* Benefits - 3 columns */
+    .benefits__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    
+    /* Process - 4 columns */
+    .process__steps {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Car types - 3 columns */
+    .car-types__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Coverage - 2 columns */
+    .coverage__content {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+    
+    .cities {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Testimonials - 2 columns */
+    .testimonials__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    /* Contact - 2 columns */
+    .contact__content {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+    
+    /* Footer - 3 columns */
+    .footer__content {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        text-align: left;
+    }
+}
+
+/* Large Devices (Desktops, 1025px and up) */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .container {
+        max-width: 1000px;
+    }
+    
+    /* Hero fine-tuning */
+    .hero__content {
+        grid-template-columns: 1.3fr 0.7fr;
+    }
+    
+    .hero__title {
+        font-size: 2.8rem;
+    }
+    
+    /* Benefits - ensure 3 columns with good spacing */
+    .benefits__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+    
+    /* Car types - 3 columns with better spacing */
+    .car-types__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    
+    /* Testimonials - 3 columns */
+    .testimonials__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+/* Extra Large Devices (Large Desktops, 1201px and up) */
+@media (min-width: 1201px) {
+    .container {
+        max-width: 1200px;
+    }
+    
+    /* Hero - full desktop experience */
+    .hero__title {
+        font-size: 3rem;
+    }
+    
+    .hero__subtitle {
+        font-size: 1.3rem;
+    }
+    
+    /* Benefits - 3 columns with maximum spacing */
+    .benefits__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+    
+    /* Process - 4 columns with good spacing */
+    .process__steps {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+    
+    /* Car types - 3 columns */
+    .car-types__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+    
+    /* Testimonials - 3 columns */
+    .testimonials__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+}
+
+/* ===== LANDSCAPE ORIENTATION ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 60px 0 30px;
+    }
+    
+    .hero__title {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .hero__subtitle {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .hero__benefits {
+        margin-bottom: 1rem;
+    }
+    
+    .evaluation-form {
+        padding: 1rem;
+    }
+    
+    .section__title {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .benefits,
+    .process,
+    .car-types,
+    .coverage,
+    .testimonials,
+    .contact {
+        padding: 30px 0;
+    }
+}
+
+/* ===== HIGH DPI DISPLAYS ===== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Optimize for retina displays */
+    .hero {
+        background-attachment: scroll; /* Better performance on mobile */
+    }
+    
+    .benefit-card__icon,
+    .step__number {
+        /* Ensure crisp icons on high DPI */
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .header,
+    .hero__form,
+    .contact__form,
+    .modal,
+    .btn {
+        display: none;
+    }
+    
+    .hero {
+        background: none;
+        color: #000;
+        padding: 20px 0;
+    }
+    
+    .section__title {
+        color: #000;
+        font-size: 18pt;
+    }
+    
+    .benefit-card,
+    .testimonial {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .contact__info a {
+        color: #000;
+        text-decoration: underline;
+    }
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+
+/* Focus styles for keyboard navigation */
+@media (prefers-reduced-motion: no-preference) {
+    .btn:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: 2px solid #ff6b35;
+        outline-offset: 2px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .hero {
+        background: #000;
+        color: #fff;
+    }
+    
+    .btn--primary {
+        background-color: #000;
+        border: 2px solid #fff;
+    }
+    
+    .benefit-card,
+    .testimonial {
+        border: 2px solid #000;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .hero__title,
+    .hero__subtitle,
+    .hero__benefits,
+    .hero__form {
+        animation: none;
+    }
+    
+    .benefit-card,
+    .step,
+    .testimonial,
+    .car-type {
+        transition: none;
+        transform: none;
+    }
+    
+    .btn {
+        transition: none;
+    }
+    
+    .btn:hover {
+        transform: none;
+    }
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+@media (hover: none) and (pointer: coarse) {
+    /* Touch devices */
+    .btn {
+        min-height: 44px; /* Minimum touch target size */
+        min-width: 44px;
+    }
+    
+    .header__phone {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        background-color: #f7fafc;
+        border-radius: 6px;
+        margin: 5px 0;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .benefit-card:hover,
+    .testimonial:hover {
+        transform: none;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+        transform: none;
+        background-color: #ff6b35;
+    }
+    
+    /* Larger touch targets for form elements */
+    .evaluation-form input,
+    .evaluation-form select,
+    .evaluation-form textarea,
+    .callback-form input,
+    .callback-form textarea {
+        min-height: 44px;
+        padding: 12px;
+    }
+}
+
+/* ===== VERY SMALL SCREENS (320px and below) ===== */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 8px;
+    }
+    
+    .hero__title {
+        font-size: 1.4rem;
+    }
+    
+    .section__title {
+        font-size: 1.3rem;
+    }
+    
+    .evaluation-form,
+    .callback-form {
+        margin: 0 -8px;
+        padding: 0.8rem;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .benefit-card {
+        padding: 1rem;
+    }
+    
+    .benefit-card__icon {
+        font-size: 2rem;
+    }
+}
+
+/* ===== LARGE SCREENS (1400px and up) ===== */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .hero__title {
+        font-size: 3.5rem;
+    }
+    
+    .section__title {
+        font-size: 3rem;
+    }
+    
+    /* Consider 4 columns for benefits on very large screens */
+    .benefits__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4rem;
+    }
+    
+    /* Keep testimonials at 3 columns for readability */
+    .testimonials__grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+}

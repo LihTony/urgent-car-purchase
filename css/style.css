@@ -1,0 +1,581 @@
+/* Import animations */
+@import url('animations.css');
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base responsive improvements */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Flexible containers */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Flexible grid systems */
+.benefits__grid,
+.process__steps,
+.car-types__grid,
+.testimonials__grid {
+    display: grid;
+    gap: 2rem;
+}
+
+/* Touch-friendly buttons */
+.btn {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+/* Prevent horizontal scroll */
+body {
+    overflow-x: hidden;
+}
+
+/* Flexible typography */
+.section__title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hero__title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+.hero__subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.section__title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #1a365d;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.btn--primary {
+    background-color: #ff6b35;
+    color: white;
+}
+
+.btn--primary:hover {
+    background-color: #e55a2b;
+    transform: translateY(-2px);
+}
+
+.btn--full {
+    width: 100%;
+}
+
+/* Header */
+.header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.header__logo h1 {
+    font-size: 1.8rem;
+    color: #1a365d;
+}
+
+.header__logo span {
+    color: #ff6b35;
+}
+
+.header__contact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header__phone {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1a365d;
+    text-decoration: none;
+}
+
+.header__phone:hover {
+    color: #ff6b35;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 90, 135, 0.85)), 
+                url('../images/hero-bg.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+    color: white;
+    padding: 120px 0 80px;
+    margin-top: 80px;
+}
+.hero__content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero__title {
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.hero__subtitle {
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero__benefits {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.benefit__icon {
+    font-size: 1.5rem;
+}
+
+/* Forms */
+/* Common form styles */
+.evaluation-form,
+.callback-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.evaluation-form h3,
+.callback-form h3 {
+    color: #1a365d;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.evaluation-form input,
+.evaluation-form select,
+.evaluation-form textarea,
+.callback-form input,
+.callback-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    font-family: 'Open Sans', sans-serif;
+    background-color: white;
+}
+
+.evaluation-form input:focus,
+.evaluation-form select:focus,
+.evaluation-form textarea:focus,
+.callback-form input:focus,
+.callback-form textarea:focus {
+    outline: none;
+    border-color: #ff6b35;
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+/* Placeholder styles */
+.evaluation-form input::placeholder,
+.evaluation-form textarea::placeholder,
+.callback-form input::placeholder,
+.callback-form textarea::placeholder {
+    color: #a0aec0;
+    opacity: 1;
+}
+
+.evaluation-form textarea,
+.callback-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Specific form overrides */
+.callback-form {
+    background: #f7fafc;
+}
+
+.form__note {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #718096;
+    margin-top: 0.5rem;
+}
+
+/* Benefits Section */
+.benefits {
+    padding: 80px 0;
+    background-color: #f7fafc;
+}
+
+.benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+
+.benefit-card__icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    color: #1a365d;
+    margin-bottom: 1rem;
+}
+
+.benefit-card p {
+    color: #718096;
+}
+
+/* Process Section */
+.process {
+    padding: 80px 0;
+}
+
+.process__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.step {
+    text-align: center;
+    position: relative;
+}
+
+.step__number {
+    width: 60px;
+    height: 60px;
+    background-color: #ff6b35;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 1rem;
+}
+
+.step h3 {
+    color: #1a365d;
+    margin-bottom: 1rem;
+}
+
+.step p {
+    color: #718096;
+}
+
+/* Car Types Section */
+.car-types {
+    padding: 80px 0;
+    background-color: #f7fafc;
+}
+
+.car-types__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.car-type {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #ff6b35;
+}
+
+.car-type h3 {
+    color: #1a365d;
+    margin-bottom: 0.5rem;
+}
+
+.car-type p {
+    color: #718096;
+}
+
+/* Coverage Section */
+.coverage {
+    padding: 80px 0;
+}
+
+.coverage__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.coverage__text h3 {
+    color: #1a365d;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+.cities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.city {
+    color: #2d5a87;
+    font-weight: 600;
+}
+
+.coverage__text p {
+    color: #718096;
+}
+
+.map-placeholder {
+    background-color: #e2e8f0;
+    height: 300px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #718096;
+}
+
+/* Testimonials Section */
+.testimonials {
+    padding: 80px 0;
+    background-color: #f7fafc;
+}
+
+.testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.testimonial__content {
+    margin-bottom: 1.5rem;
+}
+
+.testimonial__content p {
+    font-style: italic;
+    color: #4a5568;
+}
+
+.testimonial__author strong {
+    color: #1a365d;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.testimonial__author span {
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+/* Contact Section */
+.contact {
+    padding: 80px 0;
+}
+
+.contact__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.contact__info h2 {
+    color: #1a365d;
+    margin-bottom: 2rem;
+}
+
+.contact__item {
+    margin-bottom: 1.5rem;
+}
+
+.contact__item strong {
+    display: block;
+    color: #1a365d;
+    margin-bottom: 0.5rem;
+}
+
+.contact__item a {
+    color: #ff6b35;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.contact__item a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.footer {
+    background-color: #1a365d;
+    color: white;
+    padding: 40px 0;
+}
+
+.footer__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+}
+
+.footer__logo h3 {
+    margin-bottom: 0.5rem;
+}
+
+.footer__logo p {
+    opacity: 0.8;
+}
+
+.footer__contacts a {
+    color: #ff6b35;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.footer__contacts a:hover {
+    text-decoration: underline;
+}
+
+.footer__legal a {
+    color: white;
+    text-decoration: none;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.footer__legal a:hover {
+    text-decoration: underline;
+}
+
+.footer__legal p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal__content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.modal__close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    cursor: pointer;
+}
+
+.modal__close:hover {
+    color: #000;
+}

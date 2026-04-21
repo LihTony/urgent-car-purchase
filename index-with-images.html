@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="format-detection" content="telephone=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#1a365d">
+    <meta name="description" content="Срочный выкуп авто в Беларуси за 30 минут. Дорого, честно, с выездом. Выкупаем любые автомобили по всей стране.">
+    <meta name="keywords" content="срочный выкуп авто Беларусь, выкуп автомобилей Минск, продать авто быстро, автовыкуп дорого">
+    <title>Срочный выкуп авто в Беларуси за 30 минут | АвтоВыкуп.бел</title>
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Срочный выкуп авто в Беларуси за 30 минут">
+    <meta property="og:description" content="Выкупаем любое авто дорого и быстро. Выезд по всей Беларуси.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/hero-bg.jpg">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <!-- Если есть логотип изображение -->
+                    <!-- <img src="images/icons/logo.png" alt="АвтоВыкуп.бел" height="40"> -->
+                    <!-- Или текстовый логотип -->
+                    <h1>АвтоВыкуп<span>.бел</span></h1>
+                </div>
+                <div class="header__contact">
+                    <a href="tel:+375291234567" class="header__phone">+375 (29) 123-45-67</a>
+                    <button class="btn btn--primary" onclick="openModal('evaluationModal')">Оценить авто</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero hero--with-image">
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__text">
+                    <h2 class="hero__title">Выкупаем любое авто за 30 минут по всей Беларуси</h2>
+                    <p class="hero__subtitle">Дорого, честно, с выездом к вам. Работаем с любыми автомобилями в любом состоянии</p>
+                    <div class="hero__benefits">
+                        <div class="benefit">
+                            <span class="benefit__icon">⚡</span>
+                            <span>За 30 минут</span>
+                        </div>
+                        <div class="benefit">
+                            <span class="benefit__icon">💰</span>
+                            <span>Дорого</span>
+                        </div>
+                        <div class="benefit">
+                            <span class="benefit__icon">🚗</span>
+                            <span>Выезд к вам</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__form">
+                    <form class="evaluation-form" id="heroForm">
+                        <h3>Узнайте стоимость вашего авто</h3>
+                        <input type="text" name="марка" placeholder="Марка автомобиля" autocomplete="off" required>
+                        <input type="text" name="модель" placeholder="Модель" autocomplete="off" required>
+                        <input type="number" name="год" placeholder="Год выпуска" min="1990" max="2024" inputmode="numeric" required>
+                        <input type="tel" name="телефон" placeholder="Ваш телефон" autocomplete="tel" inputmode="tel" required>
+                        <button type="submit" class="btn btn--primary btn--full">Получить оценку</button>
+                        <p class="form__note">Перезвоним в течение 5 минут</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section__title">Почему выбирают нас</h2>
+            <div class="benefits__grid">
+                <div class="benefit-card">
+                    <div class="benefit-card__icon">⚡</div>
+                    <h3>Быстро</h3>
+                    <p>Оценка и выкуп за 30 минут. Не тратьте время на поиск покупателей</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-card__icon">💰</div>
+                    <h3>Дорого</h3>
+                    <p>Справедливая рыночная цена. Доплачиваем за срочность</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-card__icon">🚗</div>
+                    <h3>Удобно</h3>
+                    <p>Выезжаем к вам в любое время. Оформляем все документы</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-card__icon">🔧</div>
+                    <h3>Любое состояние</h3>
+                    <p>Выкупаем исправные, битые, неисправные автомобили</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-card__icon">🗺️</div>
+                    <h3>Вся Беларусь</h3>
+                    <p>Работаем во всех городах и районах республики</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-card__icon">📋</div>
+                    <h3>С документами</h3>
+                    <p>Помогаем с оформлением, работаем с кредитными авто</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section__title">Как это работает</h2>
+            <div class="process__steps">
+                <div class="step">
+                    <div class="step__number">1</div>
+                    <h3>Звонок или заявка</h3>
+                    <p>Позвоните нам или оставьте заявку на сайте</p>
+                </div>
+                <div class="step">
+                    <div class="step__number">2</div>
+                    <h3>Выезд оценщика</h3>
+                    <p>Наш специалист приедет к вам в удобное время</p>
+                </div>
+                <div class="step">
+                    <div class="step__number">3</div>
+                    <h3>Осмотр и оценка</h3>
+                    <p>Профессиональная оценка состояния автомобиля</p>
+                </div>
+                <div class="step">
+                    <div class="step__number">4</div>
+                    <h3>Сделка и деньги</h3>
+                    <p>Подписываем договор и передаем деньги наличными</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Types Section -->
+    <section class="car-types">
+        <div class="container">
+            <h2 class="section__title">Выкупаем любые автомобили</h2>
+            <div class="car-types__grid">
+                <div class="car-type">
+                    <h3>Легковые авто</h3>
+                    <p>Седаны, хэтчбеки, универсалы, кроссоверы</p>
+                </div>
+                <div class="car-type">
+                    <h3>Кредитные и залоговые</h3>
+                    <p>Помогаем с погашением кредита и оформлением</p>
+                </div>
+                <div class="car-type">
+                    <h3>После ДТП</h3>
+                    <p>Битые, требующие восстановления</p>
+                </div>
+                <div class="car-type">
+                    <h3>Неисправные</h3>
+                    <p>С техническими проблемами, не на ходу</p>
+                </div>
+                <div class="car-type">
+                    <h3>Без документов</h3>
+                    <p>Поможем восстановить документы</p>
+                </div>
+                <div class="car-type">
+                    <h3>Коммерческий транспорт</h3>
+                    <p>Микроавтобусы, грузовики, спецтехника</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="coverage">
+        <div class="container">
+            <h2 class="section__title">География работы</h2>
+            <div class="coverage__content">
+                <div class="coverage__text">
+                    <h3>Работаем по всей Беларуси</h3>
+                    <div class="cities">
+                        <div class="city">✓ Минск и область</div>
+                        <div class="city">✓ Гомель и область</div>
+                        <div class="city">✓ Брест и область</div>
+                        <div class="city">✓ Витебск и область</div>
+                        <div class="city">✓ Гродно и область</div>
+                        <div class="city">✓ Могилев и область</div>
+                    </div>
+                    <p>Выезжаем в любой населенный пункт республики. Время выезда согласовываем индивидуально.</p>
+                </div>
+                <div class="coverage__map">
+                    <div class="map-placeholder">
+                        <p>Карта Беларуси</p>
+                        <small>Здесь будет интерактивная карта</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section with Photos -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section__title">Отзывы клиентов</h2>
+            <div class="testimonials__grid">
+                <div class="testimonial">
+                    <div class="testimonial__avatar">
+                        <img src="images/testimonials/client1.jpg" alt="Александр" loading="lazy">
+                    </div>
+                    <div class="testimonial__content">
+                        <p>"Продал машину за 25 минут! Приехали быстро, оценили честно, деньги дали сразу. Рекомендую!"</p>
+                    </div>
+                    <div class="testimonial__author">
+                        <strong>Александр, Минск</strong>
+                        <span>Volkswagen Passat 2018</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial__avatar">
+                        <img src="images/testimonials/client2.jpg" alt="Ирина" loading="lazy">
+                    </div>
+                    <div class="testimonial__content">
+                        <p>"Машина была после ДТП, думал никто не купит. Ребята выкупили за хорошую цену, помогли с документами."</p>
+                    </div>
+                    <div class="testimonial__author">
+                        <strong>Ирина, Гомель</strong>
+                        <span>Toyota Corolla 2016</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial__avatar">
+                        <img src="images/testimonials/client3.jpg" alt="Дмитрий" loading="lazy">
+                    </div>
+                    <div class="testimonial__content">
+                        <p>"Кредитное авто продать было сложно. Здесь все решили быстро, с банком разобрались сами."</p>
+                    </div>
+                    <div class="testimonial__author">
+                        <strong>Дмитрий, Брест</strong>
+                        <span>Skoda Octavia 2019</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <div class="contact__content">
+                <div class="contact__info">
+                    <h2>Свяжитесь с нами</h2>
+                    <div class="contact__item">
+                        <strong>Телефоны:</strong>
+                        <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+                        <a href="tel:+375331234567">+375 (33) 123-45-67</a>
+                    </div>
+                    <div class="contact__item">
+                        <strong>Время работы:</strong>
+                        <span>Круглосуточно, без выходных</span>
+                    </div>
+                    <div class="contact__item">
+                        <strong>Email:</strong>
+                        <a href="mailto:info@avtovykup.bel">info@avtovykup.bel</a>
+                    </div>
+                </div>
+                <div class="contact__form">
+                    <form class="callback-form" id="contactForm">
+                        <h3>Обратный звонок</h3>
+                        <input type="text" name="имя" placeholder="Ваше имя" autocomplete="name" required>
+                        <input type="tel" name="телефон" placeholder="Телефон" autocomplete="tel" inputmode="tel" required>
+                        <textarea name="комментарий" placeholder="Комментарий (необязательно)" rows="3"></textarea>
+                        <button type="submit" class="btn btn--primary btn--full">Заказать звонок</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__logo">
+                    <h3>АвтоВыкуп.бел</h3>
+                    <p>Срочный выкуп автомобилей по всей Беларуси</p>
+                </div>
+                <div class="footer__contacts">
+                    <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+                    <a href="tel:+375331234567">+375 (33) 123-45-67</a>
+                    <a href="mailto:info@avtovykup.bel">info@avtovykup.bel</a>
+                </div>
+                <div class="footer__legal">
+                    <a href="#privacy">Политика конфиденциальности</a>
+                    <p>&copy; 2024 АвтоВыкуп.бел. Все права защищены.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="evaluationModal" class="modal">
+        <div class="modal__content">
+            <span class="modal__close" onclick="closeModal('evaluationModal')">&times;</span>
+            <form class="evaluation-form">
+                <h3>Оценка автомобиля</h3>
+                <input type="text" name="марка" placeholder="Марка автомобиля" autocomplete="off" required>
+                <input type="text" name="модель" placeholder="Модель" autocomplete="off" required>
+                <input type="number" name="год" placeholder="Год выпуска" min="1990" max="2024" inputmode="numeric" required>
+                <input type="number" name="пробег" placeholder="Пробег (км)" inputmode="numeric" required>
+                <select name="состояние" required>
+                    <option value="">Состояние</option>
+                    <option value="excellent">Отличное</option>
+                    <option value="good">Хорошее</option>
+                    <option value="fair">Удовлетворительное</option>
+                    <option value="poor">Требует ремонта</option>
+                </select>
+                <input type="tel" name="телефон" placeholder="Ваш телефон" autocomplete="tel" inputmode="tel" required>
+                <button type="submit" class="btn btn--primary btn--full">Получить оценку</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/mobile.js"></script>
+</body>
+</html>

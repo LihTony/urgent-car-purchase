@@ -1,0 +1,233 @@
+/* Styles for Images */
+
+/* Hero Section with Background Image */
+.hero--with-image {
+    background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 90, 135, 0.85)), 
+                url('../images/hero-bg.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+}
+
+/* Fallback if image not loaded */
+.hero--with-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #1a365d 0%, #2d5a87 100%);
+    z-index: -1;
+}
+
+/* Testimonial Avatar Styles */
+.testimonial__avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 1rem;
+    border: 4px solid #ff6b35;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.testimonial__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Placeholder for missing images */
+.testimonial__avatar:empty::before {
+    content: '👤';
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #e2e8f0;
+}
+
+/* Logo Styles */
+.header__logo img {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+/* Lazy Loading Styles */
+img[loading="lazy"] {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* Image optimization for retina displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .hero--with-image {
+        background-image: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 90, 135, 0.85)), 
+                          url('../images/hero-bg.jpg');
+    }
+}
+
+/* Responsive images */
+@media (max-width: 768px) {
+    .hero--with-image {
+        background-attachment: scroll;
+        background-position: center center;
+    }
+    
+    .testimonial__avatar {
+        width: 60px;
+        height: 60px;
+        border-width: 3px;
+    }
+}
+
+/* Print styles - hide images */
+@media print {
+    .hero--with-image {
+        background-image: none !important;
+        background-color: #1a365d;
+    }
+    
+    .testimonial__avatar {
+        display: none;
+    }
+}
+
+/* Favicon support */
+link[rel="icon"] {
+    /* Ensure favicon is loaded */
+}
+
+/* Image loading states */
+.image-loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Error state for broken images */
+img[alt]:after {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f7fafc;
+    content: attr(alt);
+    text-align: center;
+    padding: 1rem;
+    color: #718096;
+    font-size: 0.875rem;
+}
+
+/* WebP support detection */
+.webp .hero--with-image {
+    background-image: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 90, 135, 0.85)), 
+                      url('../images/hero-bg.webp');
+}
+
+/* Aspect ratio boxes for images */
+.image-box {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.image-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gallery styles (if needed) */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.image-gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.image-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Lightbox styles (optional) */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.lightbox__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.5);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Optimize images for mobile */
+@media (max-width: 480px) {
+    .image-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .image-gallery img {
+        height: 150px;
+    }
+}
